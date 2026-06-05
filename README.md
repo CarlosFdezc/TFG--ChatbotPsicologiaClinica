@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simulación Clínica de Pacientes Virtuales - TFG Chatbot Psicología Clínica
 
-## Getting Started
+Este proyecto es una plataforma web desarrollada en Next.js (App Router) diseñada para el entrenamiento de estudiantes de psicología. Permite simular entrevistas clínicas con pacientes virtuales y realizar una posterior evaluación diagnóstica.
 
-First, run the development server:
+## 🚀 Características
+* **Autenticación y Registro**: Gestionados mediante Supabase Auth con control de accesos por middleware.
+* **Integración con Flowise Cloud**: Simulación conversacional en tiempo real con memoria persistente (`sessionId`).
+* **Dos Modos de Simulación**:
+  * **Modo Guiado**: El alumno selecciona el trastorno del paciente.
+  * **Modo Ciego**: El trastorno se asigna aleatoriamente (`depression`, `anxiety`, o `tlp`) para evaluar la capacidad de diagnóstico.
+* **Evaluación y Feedback**: Los alumnos registran su diagnóstico y justificación, comprobando si han acertado con feedback instantáneo.
+* **Historial de Sesiones**: Acceso al historial completo de entrevistas y diagnósticos realizados.
 
+---
+
+## 💻 Desarrollo Local
+
+### 1. Configuración de Variables de Entorno
+Crea un archivo `.env.local` (o `.env`) en la raíz del proyecto y añade las variables que encontrarás en el archivo [.env.example](.env.example):
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_SUPABASE_URL=tu-url-de-supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-clave-publica-anon-key
+DATABASE_URL="tu-connection-string-de-prisma-con-pgbouncer"
+DIRECT_URL="tu-connection-string-de-prisma-directa"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Instalación y Ejecución
+1. Instala las dependencias:
+   ```bash
+   npm install
+   ```
+2. Genera el cliente de Prisma:
+   ```bash
+   npx prisma generate
+   ```
+3. Ejecuta el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+4. Abre [http://localhost:3000](http://localhost:3000) en tu navegador. El proyecto está configurado para redirigir directamente a la pantalla de `/login`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ☁️ Despliegue en Vercel
 
-## Learn More
+Sigue estos sencillos pasos para desplegar tu aplicación en producción:
 
-To learn more about Next.js, take a look at the following resources:
+### Paso 1: Crear el Proyecto en Vercel
+1. Ve a tu panel de [Vercel](https://vercel.com/) y haz clic en **Add New** > **Project**.
+2. Conecta tu cuenta de GitHub e importa el repositorio de este proyecto: `TFG--ChatbotPsicologiaClinica`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Paso 2: Configurar las Variables de Entorno en Vercel
+En la sección **Environment Variables** del proceso de creación del proyecto en Vercel, debes introducir exactamente las siguientes variables (puedes copiarlas y pegarlas directamente):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Nombre de la Variable | Tipo | Descripción |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_SUPABASE_URL` | **Pública** | URL de tu API de Supabase (`https://xxx.supabase.co`) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | **Pública** | Clave pública anónima de tu proyecto de Supabase |
+| `DATABASE_URL` | **Privada** | URL de conexión PostgreSQL a la base de datos (con transacciones/pooler de Supabase en puerto 6543) |
+| `DIRECT_URL` | **Privada** | URL de conexión directa a la base de datos PostgreSQL (puerto 5432) |
+| `FLOWISE_API_HOST` | **Privada** | Host de Flowise (Opcional, por defecto: `https://cloud.flowiseai.com`) |
+| `FLOWISE_API_KEY` | **Privada** | Clave de API de Flowise Cloud (Opcional, si tu API está protegida) |
+| `FLOWISE_FLOW_ID_DEPRESSION`| **Privada** | ID de Flowise para depresión (Opcional, usa el ID preconfigurado) |
+| `FLOWISE_FLOW_ID_ANXIETY`   | **Privada** | ID de Flowise para ansiedad (Opcional, usa el ID preconfigurado) |
+| `FLOWISE_FLOW_ID_TLP`       | **Privada** | ID de Flowise para TLP (Opcional, usa el ID preconfigurado) |
 
-## Deploy on Vercel
+### Paso 3: Configurar URL de Redirección en Supabase (Muy Importante)
+Para que el registro y login mediante enlaces de correo o OAuth funcionen correctamente en el dominio de producción:
+1. Ve a tu **Supabase Dashboard** > **Authentication** > **URL Configuration**.
+2. En **Site URL**, introduce la URL de producción proporcionada por Vercel (ej. `https://tu-proyecto.vercel.app`).
+3. En **Redirect URLs**, añade la ruta de callback: `https://tu-proyecto.vercel.app/api/auth/callback`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔍 Verificación post-despliegue
+
+Una vez que Vercel termine la compilación y el despliegue (la app compilará automáticamente ejecutando `prisma generate` antes del build), comprueba lo siguiente:
+
+1. **Acceso Inicial**: Abre la URL pública de Vercel. Debe redirigirte automáticamente a `/login`.
+2. **Registro de Usuario**: Haz clic en "Crear cuenta", rellena los datos y regístrate.
+3. **Inicio de Sesión**: Inicia sesión con el usuario creado. Deberías ser redirigido directamente a `/dashboard`.
+4. **Prueba de Chat (Flowise Cloud)**:
+   * Ve a **Nueva Sesión**, crea una simulación en modo guiado o ciego.
+   * Entra al chat, envía un mensaje. La IA debe responder basándose en el trastorno asignado.
+   * La sesión mantendrá la memoria de la conversación en cada mensaje gracias a la persistencia del `sessionId`.
+5. **Evaluación de Diagnóstico**:
+   * Termina la entrevista manualmente.
+   * Selecciona el diagnóstico e introduce una justificación.
+   * Valida la comprobación para ver la retroalimentación y verificar que se guarda en el historial.

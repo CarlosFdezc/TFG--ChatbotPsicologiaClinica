@@ -41,7 +41,7 @@ export async function updateSession(request: NextRequest) {
   const currentPath = request.nextUrl.pathname;
   
   // Definir rutas públicas que no requieren autenticación
-  const isPublicRoute = currentPath === '/login' || currentPath === '/register' || currentPath.startsWith('/api/auth/callback');
+  const isPublicRoute = currentPath === '/' || currentPath === '/login' || currentPath === '/register' || currentPath.startsWith('/api/auth/callback');
 
   // Redirigir a login si intenta ir a rutas privadas sin sesión 
   // (Asumiremos que todo es privado menos login/register y callback)
