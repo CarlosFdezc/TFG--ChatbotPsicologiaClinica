@@ -38,8 +38,8 @@ export async function GET(
     };
 
     return NextResponse.json({ session: safeSession });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching session details:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }
 }

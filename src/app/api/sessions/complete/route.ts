@@ -43,8 +43,8 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true, session: updatedSession });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error finalizing session:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }
 }
