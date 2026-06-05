@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// -------------------------------------------------------------
+// Models
+// -------------------------------------------------------------
+
+model Profile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  fullName    String
+  email       String   @unique
+  degree      String?
+  yearOfStudy Int?
+  avatarUrl   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sessions  Session[]
+}
+
+model Session {
+  id                   String    @id @default(cuid())
+  userId               String
+  mode                 String    // "training" | "blind"
+  difficulty           String    // "low" | "medium" | "high"
+  resistance           String    // "low" | "medium" | "high"
+  actualDisorder       String    // "depression" | "anxiety" | "tlp"
+  visibleDisorder      String?   // "depression" | "anxiety" | "tlp" | null
+  status               String    @default("active") // "configured" | "active" | "completed" | "evaluated"
+  startedAt            DateTime  @default(now())
+  endedAt              DateTime?
+  evaluatedAt          DateTime?
+  studentDiagnosis     String?   // "depression" | "anxiety" | "tlp" | null
+  diagnosisCorrect     Boolean?
+  studentJustification String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  profile              Profile   @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  messages             Message[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  sessionId String
+  role      String   // "student" | "patient"
+  content   String
+  createdAt DateTime @default(now())
+
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
