@@ -29,8 +29,8 @@ export default async function DashboardLayout({
         <h2 className="text-xl font-bold mb-6">Simulador Clínico</h2>
         <nav className="space-y-4 text-sm font-medium text-gray-600 flex-1">
           <Link href="/dashboard" className="block hover:text-blue-600 transition">Dashboard</Link>
-          <Link href="/dashboard" className="block hover:text-blue-600 transition">Nueva Sesión</Link>
-          <Link href="/dashboard" className="block hover:text-blue-600 transition">Historial</Link>
+          <Link href="/new-session" className="block hover:text-blue-600 transition">Nueva entrevista</Link>
+          <Link href="/history" className="block hover:text-blue-600 transition">Historial</Link>
           <Link href="/profile" className="block hover:text-blue-600 transition">Perfil</Link>
         </nav>
         

@@ -7,7 +7,7 @@ const SessionInputSchema = z.object({
   mode: z.enum(['training', 'blind']),
   difficulty: z.enum(['low', 'medium', 'high']),
   resistance: z.enum(['low', 'medium', 'high']),
-  selectedDisorder: z.enum(['depression', 'anxiety', 'tlp']).optional(),
+  selectedDisorder: z.enum(['depression', 'anxiety', 'tlp', 'subclinical']).optional(),
 });
 
 export async function POST(req: Request) {
@@ -27,8 +27,8 @@ export async function POST(req: Request) {
 
     const { mode, difficulty, resistance, selectedDisorder } = result.data;
 
-    let actualDisorder: 'depression' | 'anxiety' | 'tlp';
-    let visibleDisorder: 'depression' | 'anxiety' | 'tlp' | null = null;
+    let actualDisorder: 'depression' | 'anxiety' | 'tlp' | 'subclinical';
+    let visibleDisorder: 'depression' | 'anxiety' | 'tlp' | 'subclinical' | null = null;
 
     if (mode === 'training') {
       if (!selectedDisorder) {
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       visibleDisorder = selectedDisorder;
     } else {
       // mode === 'blind'
-      const disorders: Array<'depression' | 'anxiety' | 'tlp'> = ['depression', 'anxiety', 'tlp'];
+      const disorders: Array<'depression' | 'anxiety' | 'tlp' | 'subclinical'> = ['depression', 'anxiety', 'tlp', 'subclinical'];
       actualDisorder = disorders[Math.floor(Math.random() * disorders.length)];
       visibleDisorder = null;
     }

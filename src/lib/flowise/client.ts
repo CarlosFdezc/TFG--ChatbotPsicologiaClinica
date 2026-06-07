@@ -4,6 +4,7 @@ const FLOW_IDS = {
   depression: process.env.FLOWISE_FLOW_ID_DEPRESSION || "43448682-0df4-4e2c-8960-76e19d163863",
   anxiety: process.env.FLOWISE_FLOW_ID_ANXIETY || "66526961-171b-4df7-9ef9-c7c80d13b654",
   tlp: process.env.FLOWISE_FLOW_ID_TLP || "76469f9b-a2a7-4668-9dd4-4ddcfcc746f6",
+  subclinical: process.env.FLOWISE_FLOW_ID_SUBCLINICAL || "6171b6b8-a7d3-42e6-b469-be7623035c83",
 };
 
 
@@ -12,7 +13,7 @@ interface FlowiseChatRequest {
   mode: 'training' | 'blind';
   difficulty: 'low' | 'medium' | 'high';
   resistance: 'low' | 'medium' | 'high';
-  actualDisorder: 'depression' | 'anxiety' | 'tlp';
+  actualDisorder: 'depression' | 'anxiety' | 'tlp' | 'subclinical';
   studentMessage: string;
 }
 
@@ -47,7 +48,15 @@ export async function sendMessageToFlowise(payload: FlowiseChatRequest): Promise
     body: JSON.stringify({
       question: payload.studentMessage,
       overrideConfig: {
-        sessionId: payload.sessionId
+        sessionId: payload.sessionId,
+        difficulty: payload.difficulty,
+        resistance: payload.resistance,
+        mode: payload.mode,
+        vars: {
+          difficulty: payload.difficulty,
+          resistance: payload.resistance,
+          mode: payload.mode,
+        }
       }
     })
   });

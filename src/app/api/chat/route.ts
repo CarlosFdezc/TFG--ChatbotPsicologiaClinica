@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       mode: session.mode as 'training' | 'blind',
       difficulty: session.difficulty as 'low' | 'medium' | 'high',
       resistance: session.resistance as 'low' | 'medium' | 'high',
-      actualDisorder: session.actualDisorder as 'depression' | 'anxiety' | 'tlp',
+      actualDisorder: session.actualDisorder as 'depression' | 'anxiety' | 'tlp' | 'subclinical',
       studentMessage: content
     });
 

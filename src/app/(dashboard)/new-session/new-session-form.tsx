@@ -17,7 +17,7 @@ const FormSchema = z.object({
   mode: z.enum(["training", "blind"]),
   difficulty: z.enum(["low", "medium", "high"]),
   resistance: z.enum(["low", "medium", "high"]),
-  selectedDisorder: z.enum(["depression", "anxiety", "tlp"]).optional(),
+  selectedDisorder: z.enum(["depression", "anxiety", "tlp", "subclinical"]).optional(),
 }).refine((data) => {
   if (data.mode === 'training') {
     return !!data.selectedDisorder;
@@ -109,7 +109,10 @@ export function NewSessionForm() {
               
               <div className="space-y-3">
                 <Label className="text-sm font-semibold text-blue-950">1. Patología / Trastorno Clínico</Label>
-                <Select onValueChange={(v) => form.setValue("selectedDisorder", v as "depression" | "anxiety" | "tlp")}>
+                <Select 
+                  value={form.watch("selectedDisorder")} 
+                  onValueChange={(v) => form.setValue("selectedDisorder", v as "depression" | "anxiety" | "tlp" | "subclinical")}
+                >
                   <SelectTrigger className="w-full bg-white h-11">
                     <SelectValue placeholder="Selecciona el trastorno a estudiar..." />
                   </SelectTrigger>
@@ -117,6 +120,7 @@ export function NewSessionForm() {
                     <SelectItem value="depression">Trastorno Depresivo Mayor</SelectItem>
                     <SelectItem value="anxiety">Trastorno de Ansiedad Generalizada</SelectItem>
                     <SelectItem value="tlp">Trastorno Límite de la Personalidad</SelectItem>
+                    <SelectItem value="subclinical">Malestar emocional no clínico</SelectItem>
                   </SelectContent>
                 </Select>
                 {form.formState.errors.selectedDisorder && 
@@ -138,7 +142,7 @@ export function NewSessionForm() {
           <div className="space-y-3">
             <Label className="text-sm font-semibold text-gray-700">2. Nivel de Resistencia del Paciente</Label>
             <RadioGroup 
-              defaultValue="medium" 
+              value={form.watch("resistance")} 
               onValueChange={(v) => form.setValue("resistance", v as "low" | "medium" | "high")}
               className="grid grid-cols-1 sm:grid-cols-3 gap-4"
             >
@@ -161,7 +165,10 @@ export function NewSessionForm() {
             <Label className="text-sm font-semibold text-gray-700">
               {watchMode === 'training' ? "3. Dificultad General del Contexto" : "Dificultad del Reto Diagnóstico"}
             </Label>
-            <Select onValueChange={(v) => form.setValue("difficulty", v as "low" | "medium" | "high")} defaultValue="medium">
+            <Select 
+              value={form.watch("difficulty")} 
+              onValueChange={(v) => form.setValue("difficulty", v as "low" | "medium" | "high")}
+            >
               <SelectTrigger className="w-full sm:w-1/2 h-11 bg-white">
                 <SelectValue placeholder="Selecciona la dificultad..." />
               </SelectTrigger>

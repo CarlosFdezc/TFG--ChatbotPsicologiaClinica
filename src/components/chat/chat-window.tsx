@@ -10,6 +10,7 @@ import { NotesPanel } from "./notes-panel";
 import { DiagnosisResultForm } from "../session/diagnosis-result-form";
 import { TypingIndicator } from "./typing-indicator";
 import { CheckCircle2, XCircle, ArrowLeft, RefreshCw, AlertCircle } from "lucide-react";
+import { DISORDER_MAP, FEEDBACK_MAP } from "@/lib/disorders";
 
 interface SimpleSession {
   id: string;
@@ -34,17 +35,6 @@ interface SimpleMessage {
   createdAt: string | Date;
 }
 
-const DISORDER_MAP: Record<string, string> = {
-  depression: "Trastorno Depresivo Mayor",
-  anxiety: "Trastorno de Ansiedad Generalizada",
-  tlp: "Trastorno Límite de la Personalidad"
-};
-
-const FEEDBACK_MAP: Record<string, string> = {
-  depression: "El caso correspondía a trastorno depresivo mayor. Las pistas principales eran el ánimo deprimido persistente, la anhedonia y la pérdida de energía.",
-  anxiety: "El caso correspondía a trastorno de ansiedad generalizada. Las pistas principales eran la preocupación excesiva, la tensión sostenida y la dificultad para controlar el malestar.",
-  tlp: "El caso correspondía a trastorno límite de la personalidad. Las pistas principales eran la inestabilidad emocional, las dificultades interpersonales y la reactividad afectiva."
-};
 
 export function ChatWindow({ 
   session, 

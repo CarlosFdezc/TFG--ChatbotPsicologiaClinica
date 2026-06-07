@@ -6,20 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, Clock, Info, UserRoundSearch, Target, CheckCircle2, XCircle, FileText } from "lucide-react";
+import { DISORDER_MAP, FEEDBACK_MAP } from "@/lib/disorders";
 
 export const metadata = { title: "Detalle | Historial Clínico" };
 
-const DISORDER_MAP: Record<string, string> = {
-  depression: "Trastorno Depresivo Mayor",
-  anxiety: "Trastorno de Ansiedad Generalizada",
-  tlp: "Trastorno Límite de la Personalidad"
-};
-
-const FEEDBACK_MAP: Record<string, string> = {
-  depression: "El caso correspondía a trastorno depresivo mayor. Las pistas principales eran el ánimo deprimido persistente, la anhedonia y la pérdida de energía.",
-  anxiety: "El caso correspondía a trastorno de ansiedad generalizada. Las pistas principales eran la preocupación excesiva, la tensión sostenida y la dificultad para controlar el malestar.",
-  tlp: "El caso correspondía a trastorno límite de la personalidad. Las pistas principales eran la inestabilidad emocional, las dificultades interpersonales y la reactividad afectiva."
-};
 
 export default async function HistoryDetailPage({ params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentUserWithProfile();

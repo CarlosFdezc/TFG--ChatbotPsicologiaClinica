@@ -5,7 +5,7 @@ import { getCurrentUserWithProfile } from '@/lib/auth/guards';
 
 const DiagnosisSchema = z.object({
   sessionId: z.string(),
-  studentDiagnosis: z.enum(['depression', 'anxiety', 'tlp']),
+  studentDiagnosis: z.enum(['depression', 'anxiety', 'tlp', 'subclinical']),
   studentJustification: z.string().nullable().optional(),
 });
 

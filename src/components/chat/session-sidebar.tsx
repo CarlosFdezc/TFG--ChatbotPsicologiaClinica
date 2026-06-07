@@ -35,10 +35,12 @@ export function SessionSidebar({
     if (session.visibleDisorder === 'depression') disorderLabel = "Trastorno Depresivo Mayor";
     else if (session.visibleDisorder === 'anxiety') disorderLabel = "Trastorno de Ansiedad Generalizada";
     else if (session.visibleDisorder === 'tlp') disorderLabel = "Trastorno Límite de la Personalidad";
+    else if (session.visibleDisorder === 'subclinical') disorderLabel = "Malestar emocional no clínico";
   } else if (isEvaluated && session.actualDisorder) {
     if (session.actualDisorder === 'depression') disorderLabel = "Trastorno Depresivo Mayor";
     else if (session.actualDisorder === 'anxiety') disorderLabel = "Trastorno de Ansiedad Generalizada";
     else if (session.actualDisorder === 'tlp') disorderLabel = "Trastorno Límite de la Personalidad";
+    else if (session.actualDisorder === 'subclinical') disorderLabel = "Malestar emocional no clínico";
   }
 
   return (

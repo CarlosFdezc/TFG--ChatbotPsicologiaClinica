@@ -57,8 +57,8 @@ export default async function DashboardPage() {
           <p className="text-muted-foreground mt-1">Aquí tienes el resumen de tu rendimiento clínico.</p>
         </div>
         <Link href="/new-session">
-          <Button size="lg" className="shadow-md h-12 bg-blue-600 hover:bg-blue-700">
-            <PlayCircle className="mr-2 h-5 w-5" /> Nueva Sesión
+          <Button className="shadow-lg h-14 px-8 text-base font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:scale-105 active:scale-95 transition-all duration-200 text-white rounded-xl flex items-center justify-center gap-2 border-0">
+            <PlayCircle className="h-6 w-6 animate-pulse" /> Nueva entrevista
           </Button>
         </Link>
       </div>

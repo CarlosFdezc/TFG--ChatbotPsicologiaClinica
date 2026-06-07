@@ -94,6 +94,7 @@ export function DiagnosisResultForm({
                 <SelectItem value="depression">Trastorno Depresivo Mayor</SelectItem>
                 <SelectItem value="anxiety">Trastorno de Ansiedad Generalizada</SelectItem>
                 <SelectItem value="tlp">Trastorno Límite de la Personalidad</SelectItem>
+                <SelectItem value="subclinical">Malestar emocional no clínico</SelectItem>
               </SelectContent>
             </Select>
           </div>
