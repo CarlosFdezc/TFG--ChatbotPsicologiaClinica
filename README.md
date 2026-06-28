@@ -24,6 +24,12 @@ DATABASE_URL="tu-connection-string-de-prisma-con-pgbouncer"
 DIRECT_URL="tu-connection-string-de-prisma-directa"
 ```
 
+> [!NOTE]
+> **Compatibilidad con IPv6 en Supabase (DIRECT_URL):**
+> Supabase utiliza IPv6 por defecto para las conexiones directas a la base de datos (puerto 5432). Si tu red local no soporta IPv6 o utilizas VPNs que interfieran con la resolución (como Hamachi), la migración de Prisma fallará con el error `Can't reach database server`.
+> Para solucionarlo, cambia la URL de `DIRECT_URL` para que apunte al pooler de Supabase en **modo sesión (puerto 5432)**, el cual cuenta con direccionamiento IPv4 compatible:
+> `DIRECT_URL="postgresql://postgres.[PROYECTO_REF]:[PASSWORD]@aws-1-eu-north-1.pooler.supabase.com:5432/postgres"`
+
 ### 2. Instalación y Ejecución
 1. Instala las dependencias:
    ```bash
