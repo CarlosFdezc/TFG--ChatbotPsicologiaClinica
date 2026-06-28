@@ -41,6 +41,7 @@ model Session {
   studentDiagnosis     String?   // "depression" | "anxiety" | "tlp" | null
   diagnosisCorrect     Boolean?
   studentJustification String?
+  notes                String?
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
 

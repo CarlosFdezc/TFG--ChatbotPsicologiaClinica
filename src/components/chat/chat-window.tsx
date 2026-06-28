@@ -27,6 +27,7 @@ interface SimpleSession {
   studentDiagnosis: string | null;
   diagnosisCorrect: boolean | null;
   studentJustification: string | null;
+  notes: string | null;
 }
 
 interface SimpleMessage {
@@ -53,6 +54,68 @@ export function ChatWindow({
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Notes state & autosave logic
+  const [notes, setNotes] = useState(session.notes ?? "");
+  const lastSavedNotesRef = useRef(session.notes ?? "");
+  const notesRef = useRef(notes);
+  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Keep notesRef in sync with notes state
+  useEffect(() => {
+    notesRef.current = notes;
+  }, [notes]);
+
+  const saveNotesToServer = async (currentNotes: string) => {
+    if (currentNotes === lastSavedNotesRef.current) return;
+    try {
+      const res = await fetch(`/api/sessions/${sessionState.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notes: currentNotes })
+      });
+      if (res.ok) {
+        lastSavedNotesRef.current = currentNotes;
+      }
+    } catch (err) {
+      console.error("Error autosaving notes:", err);
+    }
+  };
+
+  // Autosave with 1s debounce
+  useEffect(() => {
+    if (notes === lastSavedNotesRef.current) return;
+
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+    }
+
+    saveTimeoutRef.current = setTimeout(async () => {
+      await saveNotesToServer(notes);
+    }, 1000);
+
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
+  }, [notes]);
+
+  // Save on unmount (flush)
+  useEffect(() => {
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+      if (notesRef.current !== lastSavedNotesRef.current) {
+        fetch(`/api/sessions/${sessionState.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ notes: notesRef.current })
+        }).catch(err => console.error("Error saving on unmount:", err));
+      }
+    };
+  }, [sessionState.id]);
 
   // Auto-scroll on new messages
   useEffect(() => {
@@ -101,6 +164,14 @@ export function ChatWindow({
   const handleEndSession = async () => {
     setError(null);
     try {
+      // Force immediate save of notes if they changed
+      if (notes !== lastSavedNotesRef.current) {
+        if (saveTimeoutRef.current) {
+          clearTimeout(saveTimeoutRef.current);
+        }
+        await saveNotesToServer(notes);
+      }
+
       const res = await fetch('/api/sessions/complete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -290,7 +361,13 @@ export function ChatWindow({
       </div>
 
       {/* Notes side-panel */}
-      {showNotes && <NotesPanel onClose={() => setShowNotes(false)} />}
+      {showNotes && (
+        <NotesPanel 
+          notes={notes} 
+          onChange={setNotes} 
+          onClose={() => setShowNotes(false)} 
+        />
+      )}
 
       {/* Diagnosis Modal / Overlay */}
       {showDiagnosisModal && (

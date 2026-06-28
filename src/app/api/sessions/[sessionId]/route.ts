@@ -43,3 +43,47 @@ export async function GET(
     return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }
 }
+
+export async function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ sessionId: string }> }
+) {
+  try {
+    const current = await getCurrentUserWithProfile();
+    if (!current) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { sessionId } = await params;
+    if (!sessionId) {
+      return NextResponse.json({ error: "Session ID is required" }, { status: 400 });
+    }
+
+    const body = await req.json();
+    const { notes } = body;
+
+    const updateData: { notes?: string } = {};
+    if (typeof notes === 'string') {
+      updateData.notes = notes;
+    }
+
+    // Verify session belongs to user
+    const existingSession = await prisma.session.findUnique({
+      where: { id: sessionId, userId: current.user.id }
+    });
+
+    if (!existingSession) {
+      return NextResponse.json({ error: "Session not found or access denied" }, { status: 404 });
+    }
+
+    const updatedSession = await prisma.session.update({
+      where: { id: sessionId },
+      data: updateData
+    });
+
+    return NextResponse.json({ session: updatedSession });
+  } catch (error: any) {
+    console.error("Error updating session notes:", error);
+    return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
+  }
+}

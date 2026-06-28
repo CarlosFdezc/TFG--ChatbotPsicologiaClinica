@@ -162,6 +162,22 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
         )}
       </div>
 
+      {/* Notas Clínicas Guardadas */}
+      {session.notes && (
+        <Card className="shadow-sm border-amber-200 bg-[#fffdf0]/60">
+          <CardHeader className="bg-[#fdfaf0]/80 pb-4 border-b">
+            <CardTitle className="text-lg flex items-center text-amber-950 font-bold">
+              <FileText className="mr-2 h-5 w-5 text-amber-600" /> Notas Clínicas de la Entrevista
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-6">
+            <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed italic">
+              {session.notes}
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       <div className="flex justify-end mt-8 border-t pt-8">
         <Link href={`/chat/${session.id}`}>
           <Button variant="secondary" className="shadow-sm px-8 h-12 text-md border border-gray-300 font-semibold">

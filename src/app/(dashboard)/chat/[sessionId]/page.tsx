@@ -47,7 +47,8 @@ export default async function ChatPage({ params }: { params: Promise<{ sessionId
     evaluatedAt: session.evaluatedAt,
     studentDiagnosis: session.studentDiagnosis,
     diagnosisCorrect: (isBlind && isNotEvaluated) ? null : session.diagnosisCorrect,
-    studentJustification: session.studentJustification
+    studentJustification: session.studentJustification,
+    notes: session.notes
   };
 
   return <ChatWindow session={sessionData} initialMessages={session.messages} />
