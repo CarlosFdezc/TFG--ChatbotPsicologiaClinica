@@ -95,7 +95,6 @@ export function RegisterForm() {
           type="password" 
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="••••••••"
           className="w-full rounded-md border border-gray-300 p-2 bg-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
           required 
           minLength={6}
@@ -108,7 +107,6 @@ export function RegisterForm() {
           type="password" 
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
-          placeholder="••••••••"
           className="w-full rounded-md border border-gray-300 p-2 bg-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
           required 
           minLength={6}

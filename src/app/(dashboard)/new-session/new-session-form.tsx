@@ -112,6 +112,12 @@ export function NewSessionForm() {
                 <Select 
                   value={form.watch("selectedDisorder")} 
                   onValueChange={(v) => form.setValue("selectedDisorder", v as "depression" | "anxiety" | "tlp" | "subclinical")}
+                  items={{
+                    depression: "Trastorno Depresivo Mayor",
+                    anxiety: "Trastorno de Ansiedad Generalizada",
+                    tlp: "Trastorno Límite de la Personalidad",
+                    subclinical: "Malestar emocional no clínico"
+                  }}
                 >
                   <SelectTrigger className="w-full bg-white h-11">
                     <SelectValue placeholder="Selecciona el trastorno a estudiar..." />
@@ -168,13 +174,18 @@ export function NewSessionForm() {
             <Select 
               value={form.watch("difficulty")} 
               onValueChange={(v) => form.setValue("difficulty", v as "low" | "medium" | "high")}
+              items={{
+                low: "Fácil",
+                medium: "Media",
+                high: "Difícil"
+              }}
             >
               <SelectTrigger className="w-full sm:w-1/2 h-11 bg-white">
                 <SelectValue placeholder="Selecciona la dificultad..." />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="low">Fácil (Sintomatología de libro, evidente)</SelectItem>
-                <SelectItem value="medium">Intermedio (Patrones de conducta estándar)</SelectItem>
+                <SelectItem value="medium">Media (Patrones de conducta estándar)</SelectItem>
                 <SelectItem value="high">Difícil (Síntomas complejos o cruzados)</SelectItem>
               </SelectContent>
             </Select>

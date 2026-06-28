@@ -86,7 +86,16 @@ export function DiagnosisResultForm({
             <Label className="font-semibold text-sm text-gray-800">
               Diagnóstico Principal <span className="text-red-500">*</span>
             </Label>
-            <Select onValueChange={(val) => setStudentDiagnosis(val || '')} value={studentDiagnosis}>
+            <Select 
+              onValueChange={(val) => setStudentDiagnosis(val || '')} 
+              value={studentDiagnosis}
+              items={{
+                depression: "Trastorno Depresivo Mayor",
+                anxiety: "Trastorno de Ansiedad Generalizada",
+                tlp: "Trastorno Límite de la Personalidad",
+                subclinical: "Malestar emocional no clínico"
+              }}
+            >
               <SelectTrigger className="w-full bg-white h-11 border-gray-200">
                 <SelectValue placeholder="Selecciona el trastorno..." />
               </SelectTrigger>
