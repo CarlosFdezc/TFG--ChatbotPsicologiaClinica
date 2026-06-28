@@ -10,7 +10,8 @@ import { NotesPanel } from "./notes-panel";
 import { DiagnosisResultForm } from "../session/diagnosis-result-form";
 import { TypingIndicator } from "./typing-indicator";
 import { CheckCircle2, XCircle, ArrowLeft, RefreshCw, AlertCircle } from "lucide-react";
-import { DISORDER_MAP, FEEDBACK_MAP } from "@/lib/disorders";
+import { FEEDBACK_MAP } from "@/lib/disorders";
+import { getDisorderLabel } from "@/lib/labels";
 
 interface SimpleSession {
   id: string;
@@ -231,14 +232,14 @@ export function ChatWindow({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-gray-50 border rounded-xl p-4">
                   <p className="text-xs text-gray-500 font-semibold uppercase">Tu Hipótesis</p>
-                  <p className="text-base font-bold text-gray-800 mt-1 capitalize">
-                    {sessionState.studentDiagnosis ? (DISORDER_MAP[sessionState.studentDiagnosis] || sessionState.studentDiagnosis) : ""}
+                  <p className="text-base font-bold text-gray-800 mt-1">
+                    {sessionState.studentDiagnosis ? getDisorderLabel(sessionState.studentDiagnosis) : ""}
                   </p>
                 </div>
                 <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
                   <p className="text-xs text-blue-600 font-semibold uppercase">Trastorno Real</p>
                   <p className="text-base font-bold text-blue-900 mt-1">
-                    {sessionState.actualDisorder ? (DISORDER_MAP[sessionState.actualDisorder] || sessionState.actualDisorder) : ""}
+                    {sessionState.actualDisorder ? getDisorderLabel(sessionState.actualDisorder) : ""}
                   </p>
                 </div>
               </div>

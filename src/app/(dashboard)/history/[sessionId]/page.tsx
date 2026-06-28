@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, Clock, Info, UserRoundSearch, Target, CheckCircle2, XCircle, FileText } from "lucide-react";
-import { DISORDER_MAP, FEEDBACK_MAP } from "@/lib/disorders";
+import { FEEDBACK_MAP } from "@/lib/disorders";
+import { getDisorderLabel, getDifficultyLabel, getResistanceLabel, getModeLabel } from "@/lib/labels";
 
 export const metadata = { title: "Detalle | Historial Clínico" };
 
@@ -41,9 +42,9 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
   // Determine label for the disorder
   let disorderLabel = "Paciente Desconocido (Caso Ciego)";
   if (session.mode === 'training' && session.visibleDisorder) {
-    disorderLabel = DISORDER_MAP[session.visibleDisorder] || session.visibleDisorder;
+    disorderLabel = getDisorderLabel(session.visibleDisorder);
   } else if (isEvaluated && session.actualDisorder) {
-    disorderLabel = DISORDER_MAP[session.actualDisorder] || session.actualDisorder;
+    disorderLabel = getDisorderLabel(session.actualDisorder);
   }
 
   return (
@@ -73,11 +74,11 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-xs text-gray-500 font-semibold uppercase">Modalidad</p>
-                <p className="font-semibold text-gray-900 mt-1 capitalize">{session.mode === 'training' ? 'Entrenamiento' : 'Ciego'}</p>
+                <p className="font-semibold text-gray-900 mt-1">{getModeLabel(session.mode)}</p>
               </div>
               <div>
                 <p className="text-xs text-gray-500 font-semibold uppercase">Dificultad</p>
-                <p className="font-semibold text-gray-900 mt-1 capitalize">{session.difficulty}</p>
+                <p className="font-semibold text-gray-900 mt-1">{getDifficultyLabel(session.difficulty)}</p>
               </div>
               <div>
                 <p className="text-xs text-gray-500 font-semibold uppercase">Duración</p>
@@ -85,7 +86,7 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
               </div>
               <div>
                 <p className="text-xs text-gray-500 font-semibold uppercase">Resistencia</p>
-                <p className="font-semibold text-gray-900 mt-1 capitalize">{session.resistance}</p>
+                <p className="font-semibold text-gray-900 mt-1">{getResistanceLabel(session.resistance)}</p>
               </div>
             </div>
             
@@ -120,14 +121,14 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
               <div>
                  <p className="text-xs text-gray-500 font-semibold uppercase">Tu Hipótesis</p>
                  <p className="font-semibold text-gray-900 mt-1">
-                   {DISORDER_MAP[session.studentDiagnosis!] || session.studentDiagnosis}
+                   {getDisorderLabel(session.studentDiagnosis)}
                  </p>
               </div>
 
               <div className="border-t pt-4">
                  <p className="text-xs text-gray-500 font-semibold uppercase">Diagnóstico Real (Ground Truth)</p>
                  <p className="font-semibold text-gray-900 mt-1">
-                   {DISORDER_MAP[session.actualDisorder!] || session.actualDisorder}
+                   {getDisorderLabel(session.actualDisorder)}
                  </p>
               </div>
 

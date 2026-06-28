@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { PlayCircle, CheckCircle2, Crosshair, Clock, Activity, AlertCircle, History } from "lucide-react";
 import { Session } from "@prisma/client";
+import { getModeLabel, getDifficultyLabel } from "@/lib/labels";
 
 export const metadata = { title: "Dashboard | Entrenador Clínico" };
 
@@ -169,13 +170,13 @@ export default async function DashboardPage() {
                         {session.mode === 'training' ? <Activity size={20} /> : <Crosshair size={20} />}
                       </div>
                       <div>
-                        <p className="font-semibold text-gray-900 capitalize">
-                          Modo {session.mode === 'training' ? 'Entrenamiento' : 'Ciego'}
+                        <p className="font-semibold text-gray-900">
+                          Modo {getModeLabel(session.mode)}
                         </p>
                         <div className="flex items-center text-xs text-gray-500 mt-1 space-x-2">
                           <span>{new Date(session.createdAt).toLocaleDateString()}</span>
                           <span>•</span>
-                          <span className="capitalize">{session.difficulty}</span>
+                          <span>{getDifficultyLabel(session.difficulty)}</span>
                         </div>
                       </div>
                     </div>

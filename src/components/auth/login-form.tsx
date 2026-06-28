@@ -44,7 +44,6 @@ export function LoginForm() {
           type="email" 
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="cfernandezca.inf@upsa.es" 
           className="w-full rounded-md border border-gray-300 p-2 bg-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
           required 
         />

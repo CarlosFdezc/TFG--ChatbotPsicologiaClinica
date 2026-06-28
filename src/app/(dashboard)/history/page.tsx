@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import Link from "next/link";
 import { SearchX } from "lucide-react";
 import { Session } from "@prisma/client";
+import { getModeLabel, getDifficultyLabel, getResistanceLabel } from "@/lib/labels";
 
 export const metadata = { title: "Historial | TFG Simulador" };
 
@@ -59,12 +60,12 @@ export default async function HistoryPage() {
                   <TableRow key={session.id}>
                     <TableCell className="font-medium">{new Date(session.createdAt).toLocaleDateString()}</TableCell>
                     <TableCell>
-                      <Badge variant="outline" className={session.mode === 'training' ? 'text-blue-600 border-blue-200 bg-blue-50 capitalize' : 'text-purple-600 border-purple-200 bg-purple-50 capitalize'}>
-                        {session.mode === 'training' ? 'entrenamiento' : 'ciego'}
+                      <Badge variant="outline" className={session.mode === 'training' ? 'text-blue-600 border-blue-200 bg-blue-50' : 'text-purple-600 border-purple-200 bg-purple-50'}>
+                        {getModeLabel(session.mode)}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-xs text-gray-600 capitalize">{session.difficulty}</TableCell>
-                    <TableCell className="text-xs text-gray-600 capitalize">{session.resistance}</TableCell>
+                    <TableCell className="text-xs text-gray-600">{getDifficultyLabel(session.difficulty)}</TableCell>
+                    <TableCell className="text-xs text-gray-600">{getResistanceLabel(session.resistance)}</TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={session.status === 'active' ? 'bg-amber-100 text-amber-800' : session.status === 'completed' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}>
                         {session.status === 'active' ? 'Activa' : session.status === 'completed' ? 'Cerrada' : 'Evaluada'}
